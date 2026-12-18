@@ -27,7 +27,7 @@ function App() {
   const category = categories.find(c => c.id === id)
   const group = materials.find(m => m.id === id)
   const titles = {
-    '': t('Промышленная арматура в Казахстане', 'Қазақстандағы өнеркәсіптік арматура'),
+    '': t('Производитель трубопроводной арматуры', 'Құбыр арматурасын өндіруші'),
     catalog: category?.name[lang] || t('Каталог продукции', 'Өнім каталогы'),
     product: category?.types[number]?.[lang],
     materials: t('Материалы','Материалдар'),

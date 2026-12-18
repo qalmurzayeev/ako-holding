@@ -150,7 +150,7 @@ export function Contact() {
     <div className="contact-layout">
       <div>
         <h1>{title}</h1>
-        <p className="lead">{t('Подбор арматуры и расчёт стоимости для предприятий Казахстана.', 'Қазақстан кәсіпорындарына арматура таңдау және құнын есептеу.')}</p>
+        <p className="lead">{t('Уточните стоимость и сроки изготовления арматуры для вашего проекта.', 'Жобаңызға қажетті арматураның құны мен дайындау мерзімін біліңіз.')}</p>
         <h2>AKO HOLDING</h2>
         <p>{company.address[lang] || t('Республика Казахстан','Қазақстан Республикасы')}</p>
         {company.phone && <p><a className="text-link" href={'tel:' + company.phone.replace(/[^+0-9]/g,'')}>{company.phone}</a></p>}
