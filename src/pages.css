@@ -1,0 +1,207 @@
+/* Internal pages */
+.inner-page { padding-bottom: var(--space); min-height: 64vh }
+.inner-page h1 { letter-spacing: -.055em }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 clamp(32px,3.7vw,64px); padding-top: clamp(24px,2.4vw,40px); font-size: 14px; color: var(--muted) }
+.crumbs span { display: inline-flex; align-items: center; gap: 8px }
+.crumbs span:last-child { color: var(--ink) }
+.crumbs svg { color: #8795a8 }
+.lead { margin: 24px 0 0; max-width: 720px; font-size: clamp(17px,1.38vw,22px) }
+.catalog-layout { display: grid; grid-template-columns: minmax(225px,23%) minmax(0,1fr); align-items: start; gap: 4.3%; margin-top: clamp(36px,3.5vw,60px) }
+.catalog-layout aside { position: sticky; top: calc(var(--header) + 24px) }
+.cat-nav { display: grid; gap: 4px }
+.cat-nav a { display: flex; align-items: center; justify-content: space-between; padding: 18px; font-size: clamp(15px,1.15vw,19px); font-weight: 510; border-radius: var(--corner); gap: 8px }
+.cat-nav a:not(.selected):hover { background: var(--fog) }
+.cat-nav a span { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted) }
+.cat-nav .selected { background: var(--blue); color: white }
+.cat-nav .selected span { color: inherit }
+.sidebar-help { border-radius: 12px; margin-top: 32px; padding: clamp(20px,1.8vw,32px); background: var(--fog) }
+.sidebar-help h2 { font-size: 22px; letter-spacing: -.04em }
+.sidebar-help p { margin: 14px 0 20px; font-size: 15px }
+.filters, .form-grid { display: grid; gap: 12px; grid-template-columns: minmax(0,1.4fr) 1fr 1fr }
+.filters .select { min-width: 0 }
+.search-input, .field input, .field textarea, .select select {
+  display: flex; align-items: center; min-height: 52px; padding: 12px 16px; border: 1px solid var(--line); font-size: 15px; font-weight: 430;
+  width: 100%; background: white; border-radius: var(--corner); color: var(--ink); transition: border-color .2s;
+}
+.search-input { gap: 12px; padding-block: 0; color: var(--muted); min-width: 0 }
+.search-input input { width: 100%; min-width: 0; padding: 10px 0; outline: 0; border: none; background: transparent; color: var(--ink) }
+input::placeholder, textarea::placeholder { color: #637188; opacity: 1 }
+input[type=search]::-webkit-search-cancel-button { cursor: pointer }
+.select { display: block; position: relative; min-width: 0; width: 100% }
+.select select { padding-right: 37px; appearance: none; cursor: pointer; text-overflow: ellipsis }
+.select svg { position: absolute; top: 50%; right: 15px; pointer-events: none; transform: translateY(-50%) }
+.select select:focus-visible, .field input:focus-visible, .field textarea:focus-visible, .search-input:focus-within {
+  outline: 3px solid #075dea16; border-color: var(--blue); outline-offset: 0;
+}
+.result-count { margin: 18px 0 24px; color: var(--muted); font-size: 14px; min-height: 26px }
+.result-count button { color: var(--blue) }
+.no-results { background: var(--fog); border-radius: 12px; padding: clamp(32px,5vw,72px) 18px; text-align: center }
+.no-results svg { color: var(--blue); width: 36px; height: 36px }
+.no-results h2 { margin: 20px 0 10px; font-size: 28px }
+.no-results .button { margin-top: 24px }
+.catalog-group + .catalog-group { margin-top: 44px }
+.group-lead { display: flex; align-items: center; gap: 6%; padding: 28px 5%; background: var(--fog); border-radius: 12px; margin-bottom: 6px; isolation: isolate }
+.group-lead img { width: 22%; height: clamp(132px,10vw,168px); mix-blend-mode: multiply; object-fit: contain }
+.group-lead h2 { font-size: clamp(23px,1.9vw,32px); letter-spacing: -.04em }
+.group-lead p { margin-top: 12px; font-size: 15px; max-width: 66ch }
+.group-lead a svg { color: var(--blue); vertical-align: baseline }
+.product-row {
+  display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--stroke);
+  padding: 23px 8px 23px 4px; font-weight: 520; font-size: clamp(17px,1.32vw,21px); line-height: 1.38; transition: .18s;
+}
+.product-row small { font-size: 14px; color: var(--muted); font-weight: 420; margin-left: auto; text-align: right; flex: none }
+.product-row svg { color: var(--blue); transition: transform .18s }
+.product-row:hover { padding-left: 12px }
+.product-row:hover svg { transform: translate(2px,-2px) }
+
+/* Product information */
+.product-view { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 6% }
+.product-view figure { min-width: 0 }
+.product-view figure > div { padding: 10%; border-radius: 16px; background: var(--fog); isolation: isolate }
+.product-view figure img { width: 100%; height: clamp(320px,33vw,540px); object-fit: contain; mix-blend-mode: multiply }
+.product-view figcaption, .product-copy > small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 14px }
+.product-copy { padding-top: 8px; min-width: 0 }
+.product-copy h1 { margin: 20px 0; font-size: clamp(36px,3.4vw,56px); overflow-wrap: anywhere }
+.product-copy p, .prose p, .process p { font-size: clamp(16px,1.23vw,20px) }
+.product-copy dl { margin: 20px 0 28px }
+.product-copy dl > div { display: flex; padding: 16px 0; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--stroke) }
+.product-copy dt { color: var(--muted) }
+.product-copy dd { font-weight: 510; text-align: right }
+.product-copy .button { margin-top: 28px }
+.related { padding-top: var(--space) }
+.related .product-row { justify-content: space-between }
+.related .section-title { border-bottom: 1px solid var(--stroke); padding-bottom: 24px; margin: 0 }
+
+/* Materials, company and information */
+.material-search { margin: 36px 0; max-width: 560px }
+.accordion { border-top: 1px solid var(--stroke) }
+.accordion > section { border-bottom: 1px solid var(--stroke); scroll-margin: calc(var(--header) + 16px) 0 16px }
+.accordion h2 { font-size: clamp(21px,2vw,34px); line-height: 1.25; letter-spacing: -.035em }
+.accordion h2 button { font-weight: 530; align-items: center; justify-content: start; padding: 28px 0; width: 100%; text-align: left; gap: 26px }
+.accordion h2 svg { margin-left: auto; color: var(--blue) }
+.accordion > section > div { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 48px 32px }
+.accordion > section > div button { font-size: 15px; line-height: 1.44; background: var(--fog); padding: 13px 16px; border-radius: var(--corner); gap: 18px; text-align: left; justify-content: space-between }
+.accordion > section > div button svg { color: var(--blue) }
+.accordion > section > div button:hover { background: #e5eefc; color: var(--blue-dark) }
+.about { grid-template-columns: 1fr 1.1fr }
+.about img { aspect-ratio: 1.22 }
+.process > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5%; margin-top: 36px }
+.process article { border-top: 1px solid var(--stroke); padding: 28px 0 0 }
+.process h3 { margin: 20px 0 12px; font-size: clamp(24px,1.95vw,32px) }
+.prose { max-width: 870px }
+.prose h2 { font-size: clamp(24px,2.2vw,38px); margin: 44px 0 18px }
+.prose .text-link { margin-top: 24px }
+
+/* Search and quote dialogs */
+.modal {
+  padding: 0; width: min(590px,calc(100% - 32px)); border: 0; border-radius: 16px;
+  color: var(--ink); max-height: 91dvh; overscroll-behavior: contain;
+}
+.modal[open] { animation: reveal .2s ease-out }
+.modal::backdrop { background: #09182e75; backdrop-filter: blur(5px) }
+@keyframes reveal { from { transform: translateY(8px); opacity: .7 } to { transform: none; opacity: 1 } }
+.modal-inner { padding: clamp(22px,3vw,40px) }
+.modal-head { display: flex; justify-content: space-between; gap: 12px; align-items: center }
+.modal-head h2, .contact-form h2 { font-size: clamp(28px,2.5vw,36px) }
+.modal-head .round { width: 38px; height: 38px }
+.search-modal { width: min(680px,calc(100% - 32px)) }
+.search-modal .search-input { margin-top: 24px; padding-right: 8px }
+.search-results { margin-top: 18px }
+.search-results a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--stroke); font-size: 17px; gap: 16px }
+.search-results a small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px }
+.search-results .text-link { border: none; padding-bottom: 0 }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.15fr; align-items: start; gap: 9% }
+.contact-layout h1 + .lead { margin: 24px 0 40px; font-size: clamp(19px,1.5vw,25px); padding-bottom: 32px; border-bottom: 1px solid var(--stroke) }
+.contact-layout > div h2 { font-size: 24px; margin-top: 20px }
+.contact-form { padding: clamp(24px,3vw,52px); background: var(--fog); border-radius: 16px }
+.request-form > p { margin: 12px 0 24px; font-size: 15px; line-height: 1.5 }
+.honeypot { position: absolute; left: -100vw; opacity: 0; pointer-events: none }
+.form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.field { display: grid; gap: 8px; font-size: 14px; font-weight: 530; min-width: 0; line-height: 1.35 }
+.request-form .field { margin-bottom: 17px }
+.field input, .field textarea { padding: 12px 14px; min-width: 0; min-height: 46px }
+.field textarea { resize: vertical }
+.more-fields { font-size: 14px; color: var(--blue); font-weight: 530; margin: 0 0 20px }
+.consent { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 3px 0 22px }
+.consent label { display: flex; gap: 10px; cursor: pointer }
+.consent input { width: 17px; height: 17px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--blue) }
+.consent button { color: var(--blue); margin-left: 27px; margin-top: 2px }
+.request-form .consent-info { font-size: 13px; margin-top: -10px }
+.request-form > .button { width: 100%; gap: 18px }
+.form-error { color: #9c2525; margin: 0 0 18px; line-height: 1.4; font-size: 14px }
+.form-error button { display: block; margin-top: 6px; text-decoration: underline }
+.success { text-align: center; padding: 32px 0 }
+.success h3 { font-size: 26px; margin-bottom: 10px }
+.success > span { width: 60px; height: 60px; display: inline-flex; justify-content: center; align-items: center; border-radius: 50%; margin-bottom: 24px; background: var(--blue); color: white }
+.success .button { margin-top: 24px }
+
+@media (max-width: 1150px) {
+  .filters { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .filters .search-input { grid-column: span 2 }
+  .contact-layout { gap: 5%; grid-template-columns: .85fr 1.15fr }
+  .catalog-layout { gap: 3% }
+  .product-view { gap: 4% }
+}
+@media (max-width: 900px) {
+  .catalog-layout { display: block }
+  .cat-nav { grid-template-columns: repeat(5,auto); gap: 8px; margin-bottom: 24px }
+  .cat-nav a { padding: 12px; border: 1px solid var(--stroke); font-size: 14px }
+  .cat-nav a span, .sidebar-help { display: none }
+  .catalog-layout aside { position: static }
+  .contact-layout { display: block }
+  .contact-form { margin-top: 36px }
+  .contact-layout h1 + .lead { margin-bottom: 26px; padding-bottom: 24px }
+  .product-view figure img { height: 280px }
+  .product-copy dl > div { font-size: 14px }
+  .product-copy .button { width: 100% }
+  .process > div { gap: 3% }
+}
+@media (max-width: 740px) {
+  .crumbs { font-size: 12px; gap: 5px; margin-bottom: 30px }
+  .crumbs span { gap: 5px }
+  .crumbs svg { width: 12px; height: 12px }
+  .catalog-layout { margin-top: 24px }
+  .cat-nav { display: flex; flex-wrap: wrap; margin-bottom: 18px; gap: 6px }
+  .cat-nav a { padding: 11px 10px; font-size: 13px }
+  .filters { gap: 8px }
+  .filters .select select { font-size: 13px; padding: 10px 25px 10px 10px; min-height: 43px }
+  .filters .select svg { right: 8px }
+  .result-count { font-size: 13px; margin: 12px 0 16px; gap: 8px }
+  .result-count button { gap: 4px }
+  .group-lead { display: block; padding: 24px 20px }
+  .group-lead img { width: 100%; height: 142px; margin: 0 auto 20px }
+  .group-lead p { font-size: 14px }
+  .product-row { padding: 18px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 16px }
+  .product-row small { grid-column: 1; grid-row: 2; margin: 0; text-align: left; font-size: 13px }
+  .product-row svg { grid-column: 2; grid-row: 1 / span 2 }
+  .product-view { display: block }
+  .product-view figure > div { padding: 20px }
+  .product-view figure img { height: clamp(175px,53vw,280px) }
+  .product-view figcaption { font-size: 12px; margin: 12px 0 24px }
+  .product-copy h1 { font-size: clamp(30px,6vw,36px); margin: 16px 0 }
+  .product-copy .button { margin-top: 20px }
+  .material-search { margin: 26px 0 }
+  .accordion h2 { font-size: 18px }
+  .accordion h2 button { gap: 12px; padding: 22px 0 }
+  .accordion h2 small { font-size: 12px }
+  .accordion > section > div { padding: 0 0 22px; gap: 8px }
+  .accordion > section > div button { font-size: 14px; padding: 12px; gap: 10px }
+  .process > div { display: block; margin-top: 28px }
+  .process article { padding-top: 22px; margin-bottom: 28px }
+  .process h3 { margin-top: 12px }
+  .about img { aspect-ratio: 1.55 }
+  .contact-form { padding: 24px 18px }
+  .request-form .field { margin-bottom: 14px; font-size: 13px }
+  .form-grid { gap: 12px }
+  .field input, .field textarea, .search-input input { font-size: 16px }
+  .search-results a { font-size: 16px }
+}
+@media (max-width: 540px) {
+  .modal-head h2 { font-size: 25px }
+  .modal-inner { padding: 23px 18px }
+  .request-form > p { font-size: 14px; margin-bottom: 20px }
+  .form-grid { display: block }
+  .request-form .more-fields { margin: 2px 0 16px }
+  .modal { max-height: 93dvh }
+  .contact-form { margin-inline: -6px }
+}
