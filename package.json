@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && node tools/portable.mjs",
+    "build:pages": "vite build --mode pages && node tools/portable.mjs",
     "start": "node server.mjs",
     "test": "node --test"
   },
